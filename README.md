@@ -1,53 +1,103 @@
-# LUMO
+<p align="center">
+  <img src="app/src/main/res/drawable/lumo_logo.png" alt="Lumo logo" width="96">
+</p>
 
-Lumo er en Android-applikasjon som hjelper deg med å beregne strømproduksjon og årlige besparelser fra solcellepaneler på din eiendom. Appen lar deg registrere takflater med ulike vinkler og retninger, og gir deg detaljerte estimater basert på værmønstre og solinnstråling.
+<h1 align="center">Lumo</h1>
 
----
-
-## Hvordan kjøre appen
-
-1. Åpne terminalen og naviger til området du ønsker å laste ned prosjektet 
-2. Kopier URL-en til prosjektet, ved å trykke på "code" knappen på github-siden til prosjektet og trykk på kopier-knappen
-3. Skriv kommandoen `git clone <URL>` i terminalen og trykk enter
-4. Trykk enter og vent til nedlastningen er fullført
-5. Åpne Android Studio og trykk på "open"
-6. Finn frem til der du lagra prosjektet og trykk på "open"
-7. Trykk på "run" knappen for å kjøre appen
+Lumo is an Android app that helps you estimate how much electricity solar panels on your home would produce, and how much you'd save per year. You register your roof surfaces with their angle and direction, and Lumo gives you detailed estimates based on weather patterns and solar irradiance.
 
 ---
 
-## Avhengigheter og tillatelser
+## Demo
 
-- **Internett** (`INTERNET`): For å hente data fra solcelleberegnings-APIer, værdata og strømpriser
-- **Nettverkstilgang** (`ACCESS_NETWORK_STATE`): For å sjekke nettverksstatus
-- **Lokasjon** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): For å finne brukeren sin posisjon
+<p align="center">
+  <a href="https://eyezackk.github.io/Lumo/"><b>Website</b></a> ·
+  <a href="docs/media/demo.mp4">Full demo video</a>
+</p>
+
+<p align="center">
+  <img src="docs/media/demo.gif" alt="Lumo demo: onboarding, entering power usage, searching the map and the home screen" width="260">
+</p>
+
+## Screens
+
+<p align="center">
+  <img src="docs/media/screens-overview.webp" alt="Overview of the Lumo screens: home, statistics, primary home, roof surfaces, settings, map, add roof surface, saved, profile and my power usage" width="700">
+</p>
+
+The app UI is in Norwegian. Here's what each screen does:
+
+| Screen | What it does |
+| --- | --- |
+| **Hjem** (Home) | Your address, current temperature, estimated monthly production, today's hourly price and the yearly estimate |
+| **Statistikk** (Statistics) | Yearly savings, expected production for the next 12 months, savings graph, and production vs. consumption |
+| **Velg primærbolig** (Primary home) | Pick which of your homes to show on the home screen |
+| **Takflater** (Roof surfaces) | Overview of the roof surfaces you've registered for an address |
+| **Kart** (Map) | Search for an address or browse the map, in 2D or 3D |
+| **Legg til takflate** (Add roof surface) | Enter area, angle and direction (north, south, west, east) |
+| **Lagret** (Saved) | Your saved addresses |
+| **Profil** (Profile) | Your info, your yearly power usage and settings |
+| **Mitt strømforbruk** (My power usage) | Set your consumption per month or per year |
+| **Innstillinger** (Settings) | Dark theme toggle |
+
+---
+
+## How to run it
+
+1. Open a terminal and go to the folder where you want the project
+2. Copy the project URL from the green "Code" button on the GitHub page
+3. Run `git clone <URL>` and wait for the download to finish
+4. Open Android Studio and click "Open"
+5. Find the folder you cloned the project into and click "Open"
+6. Hit the "Run" button to start the app
+
+---
+
+## Permissions and dependencies
+
+- **Internet** (`INTERNET`): to fetch data from the solar calculation APIs, weather data and electricity prices
+- **Network state** (`ACCESS_NETWORK_STATE`): to check whether the device is online
+- **Location** (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`): to find the user's position
 - **MapBox**
 
-## Biblioteker
+## Libraries
 
 ### **Ktor (v3.1.1)**
-HTTP-klient bibliotek for API-kall. Ktor brukes til å kommunisere med alle eksterne APIer som PVGIS, Frost, og strømpris-APIer. Biblioteket gir robust håndtering av HTTP-forespørsler og JSON-serialisering/deserialisering.
+HTTP client library for API calls. Ktor talks to every external API, such as PVGIS, Frost and the electricity price APIs. It handles HTTP requests and JSON serialization/deserialization.
 
 ### **Jetpack Compose**
-Moderne UI-rammeverk for Android. Brukes for hele brukergrensesnittet med deklarativ og reaktiv UI-programmering.
+Modern UI framework for Android. The whole user interface is built with it, using declarative and reactive UI code.
 
 ### **Dagger Hilt (v2.56.1)**
-Dependency injection-rammeverk som forenkler og standardiserer dependency management. Spesielt nyttig for å injisere repositories og ViewModels på tvers av app-komponenter.
+Dependency injection framework that simplifies and standardizes dependency management. Especially useful for injecting repositories and ViewModels across the app.
 
 ### **Room Database**
-Lokalt databasesystem for å lagre brukerdata som favorittadresser, takflatedata og strømforbruk. Gir persistent lagring selv når appen er stengt.
+Local database for user data such as favourite addresses, roof surface data and power usage. Data persists even when the app is closed.
 
 ### **Kotlin Coroutines**
-Asynkron programmering som tillater ikke-blokkerende API-kall og database-operasjoner. Sikrer at UI forblir responsiv under datainnhenting.
+Asynchronous programming that keeps API calls and database operations non-blocking, so the UI stays responsive while data loads.
 
 ### **MapBox (v11.10.2)**
-Karttjeneste for geografisk visning og plassering av adresser. Brukes for for å håndtere kart, og visualisering av adresser.
+Map service for showing and locating addresses. Used for the map itself and for visualizing addresses.
 
 ### **Compose Charts (Ehsan Narmani v0.1.2)**
-Spesialbygd charting-bibliotek for Compose som brukes til å vise månedlige produksjons- og besparelsesgrafer.
+Charting library for Compose, used for the monthly production and savings graphs.
 
 ### **Glide (v4.16.0)**
-Bildehåndtering og animasjonsbibliotek. Brukes for animerte splash-screen elementer og bildeoptimalisering.
+Image loading and animation library. Used for the animated splash screen and image optimization.
 
 ### **Navigation Compose**
-Navigering mellom skjermer i Compose-miljøet med type-safe argumentpassing og backstack-håndtering.
+Navigation between screens in Compose, with type-safe argument passing and back stack handling.
+
+---
+
+## The website
+
+The project page lives in `site/` (React, Tailwind and Motion) and builds into `docs/`, which GitHub Pages serves.
+
+```bash
+cd site
+npm install
+npm run dev     # local preview
+npm run build   # writes ../docs
+```
