@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@fontsource-variable/lexend";
+
+@theme {
+  --font-sans: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: #fff9ec;
+  --color-foreground: #2a1a52;
+  --color-card: #ffffff;
+  --color-muted: #f4edff;
+  --color-muted-foreground: #6b5c8f;
+  --color-border: #ebe1ff;
+  --color-ring: #532c99;
+
+  --color-sun: #ffdd77;
+  --color-gold: #fcc00d;
+  --color-orange: #fc9c0d;
+  --color-lilac: #eaddff;
+  --color-lavender: #cbb6ff;
+  --color-plum: #532c99;
+  --color-night: #2a1a52;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 60s linear infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes drift {
+    from { transform: translateX(-20vw); }
+    to { transform: translateX(120vw); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+::selection {
+  background: var(--color-sun);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-drift,
+  .animate-spin-slow {
+    animation: none;
+  }
+}
